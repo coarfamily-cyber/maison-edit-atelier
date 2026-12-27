@@ -213,7 +213,7 @@
     .stage-viewport {
       position: relative; width: 100%; height: 100%;
       display: flex; align-items: center; justify-content: center;
-      padding: 58px 74px 58px;
+      padding: 58px 74px 58px 24px;
       perspective: 1200px;
     }
     .photo-rig {
@@ -466,7 +466,7 @@
     @media (max-width: 760px) {
       .app-shell { grid-template-columns: 1fr; height: auto; overflow: visible; }
       .panel-stage { order: 1; min-height: 540px; height: 70vh; }
-      .stage-viewport { padding: 52px 54px 54px; } .photo-rig { width: 100%; height: 100%; }
+      .stage-viewport { padding: 52px 58px 54px 14px; } .photo-rig { width: 100%; height: 100%; }
       .stage-rail-left { left: 10px; gap: 8px; }
       .rail-btn { width: 38px; height: 38px; }
       .rail-tooltip { display: none; }
@@ -488,7 +488,7 @@
     <aside class="panel-left" aria-label="Product catalog">
       <header class="brand-header">
         <div class="brand-lockup">
-          <div class="brand-title">MAISON EDIT</div>
+          <div class="brand-title">민서 준비중.</div>
           <div class="brand-subtitle">Color Mannequin Atelier</div>
         </div>
         <button id="btnOpenUploadTop" class="btn-upload-pill" type="button">+ 내 옷 등록</button>
@@ -546,32 +546,7 @@
         </div>
       </div>
 
-      <div class="stage-rail-left" aria-label="Stage actions">
-        <button id="btnShuffle" class="rail-btn" type="button" aria-label="Shuffle outfit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-          <span class="rail-tooltip">Shuffle Look</span>
-        </button>
-        <button id="btnReset" class="rail-btn" type="button" aria-label="Reset outfit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
-          <span class="rail-tooltip">Reset</span>
-        </button>
-        <button id="btnSaveOutfit" class="rail-btn" type="button" aria-label="Save current outfit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          <span class="rail-tooltip">Save Outfit</span>
-        </button>
-        <button id="btnZoomRotate" class="rail-btn" type="button" aria-label="Zoom and rotate preview">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-          <span class="rail-tooltip">Zoom / Rotate</span>
-        </button>
-        <button id="btnOpenLookbookStage" class="rail-btn" type="button" aria-label="6각도 룩북 열기">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5.2" height="7" rx="1"/><rect x="9.4" y="4" width="5.2" height="7" rx="1"/><rect x="15.8" y="4" width="5.2" height="7" rx="1"/><rect x="3" y="13" width="5.2" height="7" rx="1"/><rect x="9.4" y="13" width="5.2" height="7" rx="1"/><rect x="15.8" y="13" width="5.2" height="7" rx="1"/></svg>
-          <span class="rail-tooltip">6각도 룩북</span>
-        </button>
-        <button id="btnUploadStage" class="rail-btn" type="button" aria-label="Upload my clothes">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <span class="rail-tooltip">내 옷 업로드</span>
-        </button>
-      </div>
+      
 
       <div class="stage-viewport">
         <div id="photoRig" class="photo-rig">
@@ -1676,7 +1651,6 @@
       function bindEvents() {
         document.querySelectorAll('.nav-btn').forEach(function (b) { b.addEventListener('click', function () { state.activeNav = b.getAttribute('data-nav'); renderLeftPanel(); }); });
         document.getElementById('btnOpenUploadTop').addEventListener('click', openUploadModal);
-        document.getElementById('btnUploadStage').addEventListener('click', openUploadModal);
         document.getElementById('btnCloseUpload').addEventListener('click', closeUploadModal);
         document.getElementById('btnCancelUpload').addEventListener('click', closeUploadModal);
         document.getElementById('uploadModal').addEventListener('click', function (ev) { if (ev.target.id === 'uploadModal') closeUploadModal(); });
@@ -1723,18 +1697,7 @@
           saveState(); closeUploadModal(); renderAll(); triggerShimmer(ni.name); showToast('Added "' + ni.name + '"');
         });
 
-        document.getElementById('btnShuffle').addEventListener('click', function () {
-          var keys = Object.keys(MANNEQUIN_LOOKS).filter(function (k) { return k !== state.activeLookKey; });
-          applyMannequinLook(keys[Math.floor(Math.random() * keys.length)]);
-        });
-        document.getElementById('btnReset').addEventListener('click', function () { state.zoomed = false; applyMannequinLook('ombre'); });
-        document.getElementById('btnSaveOutfit').addEventListener('click', saveCurrentOutfit);
-        document.getElementById('btnZoomRotate').addEventListener('click', function () {
-          var rig = document.getElementById('photoRig'); state.zoomed = !state.zoomed;
-          rig.classList.remove('spinning'); void rig.offsetWidth; rig.classList.add('spinning');
-          setTimeout(function () { rig.classList.remove('spinning'); }, 880);
-          renderStage();
-        });
+        
         document.getElementById('btnMode3D').addEventListener('click', function () { state.viewMode = '3D'; renderStage(); });
         document.getElementById('btnModeAR').addEventListener('click', function () { state.viewMode = 'AR'; renderStage(); });
 
@@ -1751,8 +1714,6 @@
           copyTextWithFeedback(lines.join('\n'), 'Checklist copied!');
         });
         document.getElementById('btnSaveFromShop').addEventListener('click', function () { saveCurrentOutfit(); closeShopModal(); });
-
-        document.getElementById('btnOpenLookbookStage').addEventListener('click', openLookbookModal);
         document.getElementById('btnCloseLookbook').addEventListener('click', closeLookbookModal);
         document.getElementById('lookbookModal').addEventListener('click', function (ev) { if (ev.target.id === 'lookbookModal') closeLookbookModal(); });
 
